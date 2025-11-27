@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTrace: Time-Travel Algorithm Debugger</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <span class="icon">🚀</span> NexusTrace
+        </div>
+        <div class="status-bar" id="status-bar">Ready to Trace</div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- LEFT PANEL: Controls -->
+        <aside class="control-panel">
+            <h2>Controls</h2>
+            
+            <div class="control-group">
+                <label>Algorithm</label>
+                <select id="algorithm-select">
+                    <option value="bfs">Breadth-First Search (BFS)</option>
+                    <option value="dfs">Depth-First Search (DFS)</option>
+                    <option value="dijkstra">Dijkstra's Algorithm</option>
+                </select>
+            </div>
+
+            <div class="control-group">
+                <label>Tools</label>
+                <div class="tool-buttons">
+                    <button id="btn-draw-node" class="active">📍 Node</button>
+                    <button id="btn-draw-edge">🔗 Edge</button>
+                    <button id="btn-set-start">🟢 Start</button>
+                    <button id="btn-set-target">🔴 Target</button>
+                    <button id="btn-delete">🗑️ Del</button>
+                </div>
+                <button id="btn-clear" class="full-width danger">Clear Graph</button>
+            </div>
+
+            <div class="control-group">
+                <label>Execution</label>
+                <button id="btn-run" class="full-width primary">▶ RUN ALGORITHM</button>
+            </div>
+
+            <div class="control-group">
+                <label>Playback Control</label>
+                <div class="playback-controls">
+                    <button id="btn-prev">⏮</button>
+                    <button id="btn-play">⏯</button>
+                    <button id="btn-next">⏭</button>
+                </div>
+                <input type="range" id="timeline-slider" min="0" value="0" step="1" disabled>
+                <div class="slider-labels">
+                    <span id="current-step-label">Step 0</span>
+                    <span id="total-steps-label">/ 0</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label>Speed: <span id="speed-val">500ms</span></label>
+                <input type="range" id="speed-slider" min="50" max="2000" value="500" step="50">
+            </div>
+
+            <div class="control-group">
+                <button id="btn-reset" class="full-width">🔄 Reset Debugger</button>
+            </div>
+        </aside>
+
+        <!-- CENTER PANEL: Graph Visualizer -->
+        <main class="visualizer-panel">
+            <canvas id="graph-canvas"></canvas>
+            <div class="canvas-overlay">
+                <p>Left Click: Add Node | Drag: Move Node | Right Click: Delete</p>
+            </div>
+        </main>
+
+        <!-- RIGHT PANEL: Debugger -->
+        <aside class="debugger-panel">
+            
+            <!-- Snapshot Info -->
+            <div class="panel-section">
+                <h3>📸 Snapshot Info</h3>
+                <div id="snapshot-desc" class="info-box">
+                    Ready...
+                </div>
+            </div>
+
+            <!-- Data Structures -->
+            <div class="panel-section">
+                <h3>🧩 Data Structures</h3>
+                <div class="ds-container">
+                    <div class="ds-view">
+                        <h4>Frontier (Queue/Stack/PQ)</h4>
+                        <div id="ds-frontier" class="ds-content">[]</div>
+                    </div>
+                    <div class="ds-view">
+                        <h4>Visited</h4>
+                        <div id="ds-visited" class="ds-content">[]</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pseudocode -->
+            <div class="panel-section">
+                <h3>📜 Pseudocode</h3>
+                <div id="pseudocode-display" class="code-box">
+                    <!-- Populated by JS based on Algo -->
+                </div>
+            </div>
+
+        </aside>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="data-structures/queue.js"></script>
+    <script src="data-structures/stack.js"></script>
+    <script src="data-structures/minheap.js"></script>
+    <script src="graph.js"></script>
+    <script src="algorithms.js"></script>
+    <script src="debugger.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
